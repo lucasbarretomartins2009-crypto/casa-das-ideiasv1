@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loja de e-books educacionais e religiosos</title>
+<meta name="claude:search" content="Loja virtual de e-books educacionais e religiosos com catálogo, busca, filtros, favoritos, sacola e páginas de produto. Visual de editora em marfim, grafite, oliva e terracota, com produtos provisórios.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--marfim:#F7F5F0;--branco:#fff;--grafite:#292925;--bege:#E8E1D6;--oliva:#777B64;--terra:#B47D66;--serif:"Cormorant Garamond",Georgia,serif;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--marfim);color:var(--grafite);font:400 1rem/1.6 Karla,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08}
+h1{font-size:clamp(3rem,7vw,5.5rem)}h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.5rem}h3{font-size:1.45rem}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.w{width:min(1180px,100% - 2.5rem);margin:auto}
+section{padding:4rem 0}
+header{border-bottom:1px solid var(--bege)}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding:1.1rem 0}
+.marca{font:600 1.5rem var(--serif)}
+nav,.acoes{display:flex;gap:1.3rem;font-size:.93rem;overflow-x:auto;white-space:nowrap}
+nav a:hover,.acoes a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--terra)}
+.btn{display:inline-block;border:1px solid var(--grafite);background:var(--grafite);color:var(--branco);font:700 .9rem Karla,sans-serif;padding:.75rem 1.3rem;cursor:pointer;transition:background .2s}
+.btn:hover{background:#45453e}
+.btn.claro{background:transparent;color:var(--grafite)}.btn.claro:hover{background:var(--bege)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:center}
+.hero p{max-width:30rem;margin:1.5rem 0 2rem;font-size:1.1rem}
+.mesa{background:var(--bege);height:460px;position:relative;overflow:hidden}
+.mesa .livro{position:absolute;width:40%;transition:transform .3s}
+.mesa .livro:nth-child(1){left:8%;top:12%;transform:rotate(-5deg)}
+.mesa .livro:nth-child(2){right:9%;top:22%;transform:rotate(4deg)}
+.mesa:hover .livro:nth-child(2){transform:rotate(1deg)}
+.livro{aspect-ratio:3/4.2;background:var(--c,var(--oliva));color:var(--branco);padding:12% 10% 10% 14%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 8px 0 0 #0002,10px 14px 24px #29292533;font:500 clamp(1.1rem,2.2vw,1.8rem)/1.1 var(--serif)}
+.livro small{font:400 .72rem Karla,sans-serif}
+.lema{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;border-block:1px solid var(--bege);padding:1.2rem 0;font:italic 500 1.25rem var(--serif)}
+.cats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem}
+.cats a{background:var(--branco);min-height:150px;padding:1.4rem;display:flex;align-items:flex-end;transition:background .2s}
+.cats a:first-child{grid-row:span 2;background:var(--oliva);color:var(--branco)}
+.cats a:last-child{grid-column:span 2;background:var(--bege)}
+.cats a:hover{filter:brightness(.95)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2.5rem 1.5rem}
+.card{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
+.vitrine{width:100%;background:var(--bege);padding:1.8rem 3rem;display:block}
+.card:hover .vitrine .livro{transform:translateY(-6px)}.livro{transition:transform .3s}
+.card .cat{color:#5d614d;font-size:.85rem}
+.linha{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.fav{background:none;border:0;cursor:pointer;font:500 .85rem Karla,sans-serif;text-decoration:underline;color:var(--grafite)}
+.filtros{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem}
+input,select{font:inherit;padding:.65rem .9rem;border:1px solid #c9c0b0;background:var(--branco);color:var(--grafite)}
+input{flex:1;min-width:200px}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.prod .vitrine{padding:3rem 22%}
+.minis{display:flex;gap:.5rem;margin-top:.5rem}
+.minis button{flex:1;padding:.7rem;border:1px solid var(--bege);background:var(--branco);cursor:pointer;font:inherit}
+.minis [aria-pressed=true]{border-color:var(--grafite)}
+.pagina{aspect-ratio:3/4.2;background:var(--branco);box-shadow:8px 10px 20px #29292522;display:grid;place-content:center;text-align:center;padding:1rem}
+.prod h3{margin:1.8rem 0 .4rem}.prod ul{padding-left:1.1rem}
+.preco{font:600 1.6rem var(--serif)}
+#aviso{position:fixed;z-index:30;left:1rem;right:1rem;bottom:0;margin-bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--grafite);color:#fff;padding:.9rem 1.2rem;text-align:center}
+#aviso[hidden]{display:none}
+footer{background:var(--grafite);color:var(--marfim);padding:3rem 0 6rem}
+footer .w{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between}
+@media(max-width:780px){.hero,.prod{grid-template-columns:1fr}.mesa{height:360px}.cats{grid-template-columns:1fr 1fr}.cats a:first-child,.cats a:last-child{grid-column:span 2;grid-row:auto}nav{width:100%}section{padding:2.5rem 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.bio{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.bio figure{border:1px solid var(--terra);padding:.7rem}
+.bio img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.bio h2{margin-bottom:.75rem}.bio p{max-width:36rem;margin-bottom:1rem}
+.bio .nome{font:italic 500 1.6rem var(--serif);color:#8a5a46}
+.bio .anos{display:flex;align-items:center;gap:1rem;border-block:1px solid var(--bege);padding:.5rem 0;margin:1.5rem 0;font:500 1.4rem var(--serif)}
+.anos b{font:500 5rem/1 var(--serif);color:var(--oliva)}
+.bio .assina{font:italic 500 1.5rem/1.3 var(--serif);border-left:2px solid var(--terra);padding-left:1.2rem;margin-top:2rem}
+@media(max-width:780px){.bio{grid-template-columns:1fr}.bio figure{max-width:460px;width:100%;margin:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="marca" href="#inicio">Casa das Ideias</a>
+<div class="acoes"><a href="#busca">Pesquisar</a><a href="#favoritos">Favoritos (<span id="nf">0</span>)</a><a href="#sacola">Sacola (<span id="ns">0</span>)</a></div>
+<nav aria-label="Principal"><a href="#inicio">Início</a><a href="#categoria-educacao">Educacionais</a><a href="#categoria-religiosos">Religiosos</a><a href="#categoria-inclusao">Inclusão</a><a href="#sobre">Sobre</a></nav>
+</div></header>
+<main class="w" id="app"></main>
+<footer><div class="w">
+<div><p class="marca">Casa das Ideias</p><p>E-books que educam e transformam.</p></div>
+<div><a href="#catalogo">Catálogo</a><br><a href="#sobre">Sobre</a><br><a href="#sacola">Sacola</a></div>
+<div><a href="https://instagram.com/betemeloprojetos" target="_blank" rel="noopener">Instagram: @betemeloprojetos</a><br><a href="https://wa.me/5518997087582" target="_blank" rel="noopener">WhatsApp: +55 18 99708-7582</a><br><a href="mailto:melobetemelo@gmail.com">melobetemelo@gmail.com</a></div>
+</div></footer>
+<a href="https://wa.me/5518997087582" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" style="position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:.55rem;background:#5F634E;color:#fff;border:1px solid #F7F5F0;border-radius:99px;padding:.8rem 1.15rem;font-weight:700;box-shadow:0 6px 18px #29292540"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 4z"/></svg>WhatsApp</a>
+<div id="aviso" role="status" hidden></div>
+<script>
+/* EDITE AQUI: preco em número (ex.: 0.00) e link do checkout da Hotmart */
+const CATS={educacao:'Educação',religiosos:'Religiosos',inclusao:'Inclusão',criatividade:'Criatividade'};
+const CORES={educacao:'#777B64',religiosos:'#94604C',inclusao:'#292925',criatividade:'#6E675B'};
+const PRODUTOS=Object.keys(CATS).flatMap((c,i)=>[1,2].map(n=>({id:c+n,cat:c,nome:`E-book de ${CATS[c]} ${n}`,desc:'Descrição curta provisória deste material.',preco:null,link:'',ordem:i*2+n})));
+
+const $=s=>document.querySelector(s);
+const ler=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
+const salvo={fav:ler('fav'),sac:ler('sac')};
+const filtro={q:'',cat:'',ord:'novo'};
+const preco=p=>p.preco==null?'R$ [preço]':p.preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const capa=p=>`<div class="livro" style="--c:${CORES[p.cat]}"><span>${p.nome}</span><small>Capa provisória</small></div>`;
+const botoes=p=>`<button class="btn" data-comprar="${p.id}">Comprar</button>`;
+const marca=(k,p,a,b)=>`<button class="fav" data-${k}="${p.id}" aria-pressed="${salvo[k].includes(p.id)}">${salvo[k].includes(p.id)?b:a}</button>`;
+const card=p=>`<article class="card"><a class="vitrine" href="#produto-${p.id}">${capa(p)}</a><span class="cat">${CATS[p.cat]}</span><h3>${p.nome}</h3><p>${p.desc}</p><p class="preco">${preco(p)}</p><div class="linha"><a class="btn claro" href="#produto-${p.id}">Ver detalhes</a>${botoes(p)}</div><div>${marca('fav',p,'Favoritar','Remover dos favoritos')} ${marca('sac',p,'Pôr na sacola','Tirar da sacola')}</div></article>`;
+const grade=l=>l.length?`<div class="grade">${l.map(card).join('')}</div>`:`<p>Nada por aqui ainda. <a href="#catalogo"><u>Ver o catálogo</u></a></p>`;
+const SOBRE=`<section class="bio" aria-labelledby="bio-t">
+<figure><img src="criadora.jpg" width="864" height="1080" loading="lazy" alt="Retrato de Bete Melo, criadora da Casa das Ideias, sorrindo, sentada à mesa de trabalho"></figure>
+<div><h2 id="bio-t">Sobre quem faz acontecer</h2>
+<p class="nome">Bete Melo</p>
+<p class="anos"><b>28</b><span>anos de experiência</span></p>
+<p>Por trás da Casa das Ideias existe alguém que acredita que um bom material começa pelo olhar atento a quem vai usá-lo.</p>
+<p>Ao longo de 28 anos, minha trajetória profissional se construiu em torno da educação, com a criatividade como forma de ensinar e a inclusão como compromisso: cada pessoa aprende do seu jeito e merece encontrar um caminho.</p>
+<p>A fé também faz parte dessa história. Ela inspira o cuidado com que preparo cada projeto e o desejo de acolher.</p>
+<p>Crio materiais para apoiar quem ensina e quem cuida, com propostas que possam sair da tela e ganhar vida no dia a dia. O que espero deixar é mais participação, mais confiança para aprender e um impacto que alcance famílias e comunidades.</p>
+<p class="assina">“Que cada ideia daqui encontre alguém e faça diferença.”</p></div></section>`;
+
+function lista(){
+ const q=filtro.q.trim().toLowerCase();
+ const l=PRODUTOS.filter(p=>(!filtro.cat||p.cat===filtro.cat)&&p.nome.toLowerCase().includes(q));
+ const s=filtro.ord==='menor'?1:-1;
+ return l.sort((a,b)=>filtro.ord==='novo'?b.ordem-a.ordem:a.preco==null?1:b.preco==null?-1:s*(a.preco-b.preco));
+}
+const opc=(o,v)=>Object.entries(o).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('');
+
+function home(){return `<section class="hero"><div><h1>E-books que educam e transformam</h1><p>E-books e materiais digitais sobre educação, fé e inclusão, feitos com criatividade em cada detalhe.</p><a class="btn" href="#catalogo">Explorar a coleção</a></div><div class="mesa">${capa(PRODUTOS[0])}${capa(PRODUTOS[2])}</div></section>
+<div class="lema"><span>Inclusão, fé e impacto social</span><span>Criatividade em cada detalhe</span><span>28 anos de experiência</span></div>
+<section><h2>Categorias</h2><div class="cats">${Object.entries(CATS).map(([k,n])=>`<a href="#categoria-${k}"><h3>${n}</h3></a>`).join('')}</div></section>
+<section><h2>Novidades</h2>${grade([...PRODUTOS].reverse().slice(0,4))}</section>
+${SOBRE}`}
+
+function catalogo(){return `<section><h2>${CATS[filtro.cat]||'Catálogo'}</h2><div class="filtros"><input id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" value="${filtro.q.replace(/"/g,'&quot;')}"><select id="cat" aria-label="Categoria">${opc({'':'Todas as categorias',...CATS},filtro.cat)}</select><select id="ord" aria-label="Ordenar">${opc({novo:'Novidades',menor:'Menor preço',maior:'Maior preço'},filtro.ord)}</select></div><div id="res">${grade(lista())}</div></section>`}
+
+function produto(p){const rel=PRODUTOS.filter(x=>x.cat===p.cat&&x.id!==p.id);return `<section class="prod"><div><div class="vitrine" id="foto">${capa(p)}</div><div class="minis">${['Capa','Página interna','Sumário'].map((t,i)=>`<button data-foto="${i}" aria-pressed="${!i}">${t}</button>`).join('')}</div></div>
+<div><a href="#categoria-${p.cat}">${CATS[p.cat]}</a><h2>${p.nome}</h2><p>${p.desc}</p><p class="preco">${preco(p)}</p><div class="linha">${botoes(p)}${marca('sac',p,'Pôr na sacola','Tirar da sacola')}${marca('fav',p,'Favoritar','Remover dos favoritos')}</div>
+<h3>Sobre o conteúdo</h3><p>[Temas, número de páginas, formato e público indicado.]</p><h3>Benefícios</h3><ul><li>[Benefício 1]</li><li>[Benefício 2]</li><li>[Benefício 3]</li></ul></div></section><section><h2>Relacionados</h2>${grade(rel)}</section>`}
+
+function render(){
+ const h=location.hash.slice(1)||'inicio';
+ const p=PRODUTOS.find(x=>'produto-'+x.id===h);
+ let html;
+ if(p)html=produto(p);
+ else if(h==='catalogo'||h==='busca'||h.startsWith('categoria-')){html=catalogo()}
+ else if(h==='sobre')html=SOBRE;
+ else if(h==='favoritos'||h==='sacola'){const k=h==='sacola'?'sac':'fav';html=`<section><h2>${h==='sacola'?'Sua sacola':'Favoritos'}</h2>${k==='sac'?'<p style="margin-bottom:2rem">Cada material é pago separadamente, no checkout da Hotmart.</p>':''}${grade(PRODUTOS.filter(x=>salvo[k].includes(x.id)))}</section>`}
+ else html=home();
+ $('#app').innerHTML=html;
+ $('#nf').textContent=salvo.fav.length;$('#ns').textContent=salvo.sac.length;
+ if(h==='busca')$('#q').focus();
+}
+const rota=()=>{const h=location.hash.slice(1);if(h.startsWith('categoria-'))filtro.cat=h.slice(10);else if(h==='catalogo'||h==='busca')filtro.cat=''};
+addEventListener('hashchange',()=>{rota();render();scrollTo(0,0)});
+let t;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {fav,sac,comprar,foto}=b.dataset;
+ if(comprar){const p=PRODUTOS.find(x=>x.id===comprar);if(p.link)open(p.link,'_blank','noopener');else{const a=$('#aviso');a.textContent='Link da Hotmart ainda não cadastrado para este material.';a.hidden=false;clearTimeout(t);t=setTimeout(()=>a.hidden=true,3000)}}
+ const k=fav?'fav':sac?'sac':null;
+ if(k){const id=fav||sac;salvo[k]=salvo[k].includes(id)?salvo[k].filter(x=>x!==id):[...salvo[k],id];try{localStorage.setItem(k,JSON.stringify(salvo[k]))}catch{}const y=scrollY;render();scrollTo(0,y)}
+ if(foto){const p=PRODUTOS.find(x=>'#produto-'+x.id===location.hash);$('#foto').innerHTML=foto==='0'?capa(p):`<div class="pagina">${b.textContent}<br><small>Imagem provisória</small></div>`;document.querySelectorAll('[data-foto]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+});
+document.addEventListener('input',e=>{if(['q','cat','ord'].includes(e.target.id)){filtro[e.target.id]=e.target.value;$('#res').innerHTML=grade(lista())}});
+rota();render();
+</script>
+</body>
+</html>
