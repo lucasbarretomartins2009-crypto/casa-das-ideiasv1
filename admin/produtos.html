@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos | Casa das Ideias</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f6f5f2;
+  color: #34332f;
+}
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  background: white;
+  border-right: 1px solid #eae7e1;
+  padding: 30px 20px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: #75634c;
+  margin: 0 0 8px 10px;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #aaa49b;
+  margin: 0 0 45px 10px;
+}
+
+.menu-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #aaa49b;
+  margin: 25px 10px 12px;
+}
+
+.menu a {
+  display: block;
+  text-decoration: none;
+  color: #77736c;
+  padding: 13px 12px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.menu a.active,
+.menu a:hover {
+  background: #f2eee7;
+  color: #75634c;
+}
+
+.main {
+  margin-left: 250px;
+  padding: 40px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.header p {
+  color: #969189;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.add-button {
+  background: #75634c;
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #eae7e1;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.panel h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.search {
+  width: 100%;
+  max-width: 350px;
+  padding: 13px;
+  border: 1px solid #e4e0d9;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  outline: none;
+}
+
+.empty {
+  text-align: center;
+  padding: 55px 15px;
+  background: #faf9f7;
+  color: #969189;
+  border-radius: 8px;
+}
+
+.empty strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #625d54;
+  font-size: 16px;
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo">Casa das Ideias</div>
+  <div class="subtitle">PAINEL ADMINISTRATIVO</div>
+
+  <div class="menu-label">PRINCIPAL</div>
+
+  <nav class="menu">
+    <a href="index.html">▦ &nbsp; Visão geral</a>
+    <a href="produtos.html" class="active">▣ &nbsp; E-books e produtos</a>
+  </nav>
+
+  <div class="menu-label">GERENCIAMENTO</div>
+
+  <nav class="menu">
+    <a href="usuarios.html">♙ &nbsp; Usuários</a>
+    <a href="configuracoes.html">⚙ &nbsp; Configurações</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+  <header class="header">
+    <div>
+      <h1>E-books e produtos</h1>
+      <p>Gerencie todos os produtos da sua loja.</p>
+    </div>
+
+    <button class="add-button" onclick="alert('O formulário de cadastro será criado na próxima etapa.')">
+      + Adicionar produto
+    </button>
+  </header>
+
+  <section class="panel">
+    <h2>Biblioteca de produtos</h2>
+
+    <input
+      class="search"
+      type="search"
+      placeholder="Pesquisar produto..."
+    >
+
+    <div class="empty">
+      <strong>Nenhum produto cadastrado</strong>
+      Quando você adicionar seus e-books, eles aparecerão aqui.
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

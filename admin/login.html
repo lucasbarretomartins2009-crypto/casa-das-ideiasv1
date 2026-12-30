@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Casa das Ideias</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f2ec;
+      padding: 20px;
+      color: #34332f;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      padding: 42px;
+      border-radius: 18px;
+      box-shadow: 0 15px 50px rgba(0,0,0,.07);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .brand h1 {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: normal;
+      color: #74634d;
+      margin-bottom: 10px;
+    }
+
+    .brand p {
+      color: #89857e;
+      font-size: 13px;
+    }
+
+    .login-title {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #89857e;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e4e0d9;
+      border-radius: 9px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #a38a68;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      background: #75634c;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      background: #5e4e3b;
+    }
+
+    .message {
+      margin-top: 16px;
+      font-size: 13px;
+      text-align: center;
+      color: #a34c43;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 11px;
+      color: #aaa49b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-container">
+
+    <div class="brand">
+      <h1>Casa das Ideias</h1>
+      <p>PAINEL ADMINISTRATIVO</p>
+    </div>
+
+    <h2 class="login-title">Bem-vinda de volta!</h2>
+    <p class="subtitle">Entre com seus dados para acessar o painel.</p>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="seu@email.com"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Digite sua senha"
+          required
+        >
+      </div>
+
+      <button type="submit">Entrar no painel</button>
+
+      <p class="message" id="message"></p>
+
+    </form>
+
+    <div class="footer">
+      Casa das Ideias · Área restrita
+    </div>
+
+  </main>
+
+  <script>
+const SUPABASE_URL = "https://svwzthrheobtrymcspnk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_j7P80RrC12FuywgkNqd41w_BW__dqLz";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const button = document.querySelector("#loginForm button[type='submit']");
+
+  button.disabled = true;
+  button.textContent = "Entrando...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    alert("Erro ao entrar: " + error.message);
+    button.disabled = false;
+    button.textContent = "Entrar no painel";
+    return;
+  }
+
+  window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>

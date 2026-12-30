@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novo produto | Casa das Ideias</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f6f5f2;
+  color: #34332f;
+}
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  background: white;
+  border-right: 1px solid #eae7e1;
+  padding: 30px 20px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: #75634c;
+  margin: 0 0 8px 10px;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #aaa49b;
+  margin: 0 0 45px 10px;
+}
+
+.menu-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #aaa49b;
+  margin: 25px 10px 12px;
+}
+
+.menu a {
+  display: block;
+  text-decoration: none;
+  color: #77736c;
+  padding: 13px 12px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.menu a.active,
+.menu a:hover {
+  background: #f2eee7;
+  color: #75634c;
+}
+
+.main {
+  margin-left: 250px;
+  padding: 40px;
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.header p {
+  color: #969189;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.form-panel {
+  max-width: 850px;
+  background: white;
+  border: 1px solid #eae7e1;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.form-section {
+  margin-bottom: 30px;
+}
+
+.form-section h2 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e4e0d9;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  font-size: 14px;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #a38a68;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.image-preview {
+  width: 150px;
+  height: 190px;
+  background: #f6f5f2;
+  border: 1px dashed #cfc8bc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #969189;
+  font-size: 12px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeae4;
+}
+
+button {
+  padding: 13px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+}
+
+.cancel {
+  background: #f2eee7;
+  color: #75634c;
+}
+
+.save {
+  background: #75634c;
+  color: white;
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-panel {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo">Casa das Ideias</div>
+  <div class="subtitle">PAINEL ADMINISTRATIVO</div>
+
+  <div class="menu-label">PRINCIPAL</div>
+
+  <nav class="menu">
+    <a href="index.html">▦ &nbsp; Visão geral</a>
+    <a href="produtos.html" class="active">▣ &nbsp; E-books e produtos</a>
+  </nav>
+
+  <div class="menu-label">GERENCIAMENTO</div>
+
+  <nav class="menu">
+    <a href="usuarios.html">♙ &nbsp; Usuários</a>
+    <a href="configuracoes.html">⚙ &nbsp; Configurações</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+  <header class="header">
+    <h1>Novo produto</h1>
+    <p>Preencha as informações para cadastrar um e-book.</p>
+  </header>
+
+  <form class="form-panel" id="productForm">
+
+    <section class="form-section">
+      <h2>Informações do produto</h2>
+
+      <div class="field">
+        <label for="title">Nome do e-book *</label>
+        <input id="title" type="text" placeholder="Ex: Guia de estudos bíblicos" required>
+      </div>
+
+      <div class="field">
+        <label for="description">Descrição *</label>
+        <textarea id="description" placeholder="Escreva uma descrição do produto..." required></textarea>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="category">Categoria *</label>
+          <select id="category" required>
+            <option value="">Selecione uma categoria</option>
+            <option>Educação</option>
+            <option>Religião</option>
+            <option>Desenvolvimento pessoal</option>
+            <option>Outros</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="price">Preço (R$) *</label>
+          <input id="price" type="number" min="0" step="0.01" placeholder="29.90" required>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Imagem de capa</h2>
+
+      <div class="field">
+        <label for="cover">Selecione a imagem do e-book *</label>
+        <input id="cover" type="file" accept="image/*" required>
+
+        <div class="image-preview" id="preview">
+          Prévia da capa
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Pagamento</h2>
+
+      <div class="field">
+        <label for="hotmart">Link de checkout da Hotmart *</label>
+        <input id="hotmart" type="url" placeholder="https://pay.hotmart.com/..." required>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="cancel" onclick="window.location.href='produtos.html'">
+        Cancelar
+      </button>
+
+      <button type="submit" class="save">
+        Salvar produto
+      </button>
+    </div>
+
+  </form>
+
+</main>
+
+<script>
+const cover = document.getElementById("cover");
+const preview = document.getElementById("preview");
+
+cover.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) {
+    preview.textContent = "Prévia da capa";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    preview.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = event.target.result;
+    preview.appendChild(img);
+  };
+
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("productForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  alert("Formulário preenchido! Na próxima etapa vamos conectar o cadastro ao banco de dados.");
+});
+</script>
+
+</body>
+</html>
